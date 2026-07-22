@@ -1,0 +1,14 @@
+services:
+  api:
+    build: ./api
+    expose:
+      - '3000'
+    restart: unless-stopped
+
+  web:
+    build: ./web-ui
+    ports:
+      - '8080:80'
+    depends_on:
+      - api
+    restart: unless-stopped
