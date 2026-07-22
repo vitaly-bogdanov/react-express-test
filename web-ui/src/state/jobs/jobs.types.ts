@@ -1,6 +1,11 @@
 import type { Job, JobListItem } from '../../api/jobs'
 import type { StoreApi } from 'zustand'
 
+export type FetchJobsOptions = {
+  /** Не показывать listLoading (для фонового polling). */
+  silent?: boolean
+}
+
 export type JobsState = {
   jobs: JobListItem[]
   activeJobId: string | null // Id выбранного / открытого задания.
@@ -15,7 +20,7 @@ export type JobsState = {
   cancelLoading: boolean // Отмена активного задания (DELETE /api/jobs/:id).
   cancelError: string | null // Ошибка отмены задания.
 
-  fetchJobs: () => Promise<void>
+  fetchJobs: (options?: FetchJobsOptions) => Promise<void>
   createJob: (urls: string[]) => Promise<string>
   selectJob: (id: string) => Promise<void>
   refreshActiveJob: (id: string, signal?: AbortSignal) => Promise<Job | null>

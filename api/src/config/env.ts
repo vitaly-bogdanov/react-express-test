@@ -1,7 +1,7 @@
 import { config as loadEnv } from 'dotenv';
 import { z } from 'zod';
 
-loadEnv();
+loadEnv({ quiet: true });
 
 const envSchema = z.object({
   NODE_ENV: z

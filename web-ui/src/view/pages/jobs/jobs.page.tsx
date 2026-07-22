@@ -1,21 +1,17 @@
-import { useEffect } from 'react'
-
 import { JobsList } from '../../components/jobs-list'
 import { Page, PageLead, PageTitle } from '../../components/ui'
+import { useJobsListPolling } from '../../../state/hooks/use-jobs-list-polling'
 import { useJobsStore } from '../../../state/jobs'
 
 /**
- * Страница списка заданий; при монтировании загружает список.
+ * Страница списка заданий с периодическим обновлением статусов.
  */
 export function JobsPage() {
   const jobs = useJobsStore((state) => state.jobs)
   const listLoading = useJobsStore((state) => state.listLoading)
   const listError = useJobsStore((state) => state.listError)
-  const fetchJobs = useJobsStore((state) => state.fetchJobs)
 
-  useEffect(() => {
-    void fetchJobs()
-  }, [fetchJobs])
+  useJobsListPolling()
 
   return (
     <Page>
